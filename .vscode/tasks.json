@@ -1,0 +1,36 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Build DPI Engine",
+      "type": "shell",
+      "command": "C:/Users/ap461/AppData/Local/Microsoft/WinGet/Packages/BrechtSanders.WinLibs.POSIX.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe/mingw64/bin/g++.exe",
+      "args": [
+        "-std=c++17",
+        "-pthread",
+        "-static",
+        "-O2",
+        "-I", "include",
+        "-o", "dpi_engine.exe",
+        "src/dpi_mt.cpp",
+        "src/pcap_reader.cpp",
+        "src/packet_parser.cpp",
+        "src/sni_extractor.cpp",
+        "src/types.cpp"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": ["$gcc"]
+    },
+    {
+      "label": "Run DPI Engine",
+      "type": "shell",
+      "command": ".\\dpi_engine.exe",
+      "args": ["test_dpi.pcap", "my_output.pcap"],
+      "dependsOn": "Build DPI Engine",
+      "problemMatcher": []
+    }
+  ]
+}

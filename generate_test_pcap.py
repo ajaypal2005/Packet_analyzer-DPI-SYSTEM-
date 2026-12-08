@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """
+generate_test_pcap.py — generates sample network packets for testing.
 Generate a test PCAP file with various protocols for DPI testing.
-Includes TLS Client Hello with SNI, HTTP, DNS, etc.
+
 """
 
 import struct
